@@ -16,3 +16,14 @@ class RegisterForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("email",)
+
+
+class LoginForm(AuthenticationForm):
+    username = forms.EmailField(
+        label="Email",
+        widget=forms.EmailInput(attrs={
+            "autofocus": True,
+            "autocomplete": "email",
+            "placeholder": "Enter your email",
+        }),
+    )
