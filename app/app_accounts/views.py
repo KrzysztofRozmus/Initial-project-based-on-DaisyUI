@@ -52,8 +52,8 @@ def register_view(request):
         request=request,
         form=form,
         is_htmx=is_htmx,
-        title="Rejestracja",
-        submit_label="Zarejestruj się",
+        title="Register",
+        submit_label="Signup",
         page_template="app_accounts/register.html",
     )
 
@@ -78,8 +78,8 @@ def login_view(request):
         request=request,
         form=form,
         is_htmx=is_htmx,
-        title="Logowanie",
-        submit_label="Zaloguj się",
+        title="Login",
+        submit_label="Log in",
         page_template="app_accounts/login.html",
     )
 

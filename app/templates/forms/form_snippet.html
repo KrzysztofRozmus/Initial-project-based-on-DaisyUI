@@ -7,7 +7,7 @@
 
     <fieldset class="fieldset bg-base-300 border-base-300 rounded-box w-full border p-4">
 
-        <legend class="fieldset-legend text-base">
+        <legend class="fieldset-legend text-2xl">
             {{ form_title|default:"Formularz" }}
         </legend>
 
@@ -35,9 +35,10 @@
 
         {% endfor %}
 
-        <button type="submit" class="btn btn-neutral mt-4">
-            {{ submit_label|default:"Wyślij" }}
-        </button>
+        <div class="flex gap-6 mt-10">
+            <button type="submit" class="btn btn-neutral text-base flex-1">{{ submit_label|default:"Send" }}</button>
+            <button type="button" class="btn text-base flex-1" onclick="universal_modal.close()">Cancel</button>
+        </div>
 
     </fieldset>
 </form>
