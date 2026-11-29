@@ -8,7 +8,13 @@
     <title>Title</title>
 </head>
 <body class="flex h-[75vh] flex-col">
-    <div>{% include "includes/navbar.html" %}</div>
-    <div class="flex flex-1 items-center justify-center">{% block content %}{% endblock content %}</div>
+
+    <header>{% include "includes/navbar.html" %}</header>
+
+    <main class="flex flex-1 items-center justify-center">
+        {% block content %}{% endblock content %}
+    </main>
+
+    {% include "includes/modal.html" %}
 </body>
 </html>
