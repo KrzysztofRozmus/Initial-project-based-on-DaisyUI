@@ -1,13 +1,14 @@
-{% extends "base.html" %}
-
-{% block content %}
-<form method="POST">
+<form method="POST"
+      action="{{ form_action }}"
+      hx-post="{{ form_action }}"
+      hx-target="#modal-content"
+      hx-swap="innerHTML">
     {% csrf_token %}
 
-    <fieldset class="fieldset bg-base-300 border-base-300 rounded-box w-xs border p-4">
+    <fieldset class="fieldset bg-base-300 border-base-300 rounded-box w-full border p-4">
 
         <legend class="fieldset-legend text-base">
-            {% block form_title %}Formularz{% endblock %}
+            {{ form_title|default:"Formularz" }}
         </legend>
 
         {% if form.non_field_errors %}
@@ -18,7 +19,6 @@
         </ul>
         {% endif %}
 
-        {% block form_fields %}
         {% for field in form %}
 
         <label class="label mt-3" for="{{ field.id_for_label }}">
@@ -34,16 +34,10 @@
         {% endfor %}
 
         {% endfor %}
-        {% endblock %}
 
-        {% block form_footer %}
         <button type="submit" class="btn btn-neutral mt-4">
-            {% block submit_label %}Wyślij{% endblock %}
+            {{ submit_label|default:"Wyślij" }}
         </button>
-        {% endblock %}
 
     </fieldset>
-
 </form>
-
-{% endblock %}
