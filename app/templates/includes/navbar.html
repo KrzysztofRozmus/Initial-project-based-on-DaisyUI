@@ -1,20 +1,23 @@
 <div class="navbar bg-base-300 shadow-sm">
 
-  <div class="navbar-start">
-    <a class="btn btn-ghost text-xl">daisyUI</a>
-  </div>
+    <div class="navbar-start">
+        <a href="{% url 'home:home' %}" class="btn btn-ghost text-xl">daisyUI</a>
+    </div>
 
-  <div class="navbar-center lg:flex">
-    <ul class="menu menu-horizontal px-1">
-      <li><a>Item 1</a></li>
-      <li><a>Item 2</a></li>
-    </ul>
-  </div>
+    <div class="navbar-center lg:flex">
+        <ul class="menu menu-horizontal px-1">
+            <li><a>Item 1</a></li>
+            <li><a>Item 2</a></li>
+        </ul>
+    </div>
 
-  <div class="navbar-end gap-3">
-    <button class="btn" onclick="universal_modal.showModal()">open modal</button>
-    <a href="{% url 'accounts:register' %}" class="btn">Signup</a>
-    <a href="{% url 'accounts:login' %}" class="btn">Login</a>
-  </div>
+    <div class="navbar-end gap-3">
+
+
+        <button class="btn" onclick="universal_modal.showModal()">Open modal</button>
+        <a href="{% url 'accounts:register' %}" class="btn">Signup</a>
+        <a href="{% url 'accounts:login' %}" class="btn">Login</a>
+
+    </div>
 
 </div>

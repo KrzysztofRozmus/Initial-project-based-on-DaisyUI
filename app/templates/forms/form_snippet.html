@@ -1,49 +1,49 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <form method="POST">
-        {% csrf_token %}
+<form method="POST">
+    {% csrf_token %}
 
-        <fieldset class="fieldset bg-base-300 border-base-300 rounded-box w-xs border p-4">
+    <fieldset class="fieldset bg-base-300 border-base-300 rounded-box w-xs border p-4">
 
-            <legend class="fieldset-legend text-base">
-                {% block form_title %}Formularz{% endblock %}
-            </legend>
+        <legend class="fieldset-legend text-base">
+            {% block form_title %}Formularz{% endblock %}
+        </legend>
 
-            {% if form.non_field_errors %}
-                <ul class="mt-2 text-red-500 border border-red-400 p-2 rounded-md text-sm bg-red-100">
-                    {% for error in form.non_field_errors %}
-                        <li>{{ error }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
+        {% if form.non_field_errors %}
+        <ul class="mt-2 text-red-500 border border-red-400 p-2 rounded-md text-sm bg-red-100">
+            {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
 
-            {% block form_fields %}
-                {% for field in form %}
+        {% block form_fields %}
+        {% for field in form %}
 
-                    <label class="label mt-3" for="{{ field.id_for_label }}">
-                        {{ field.label }}
-                    </label>
+        <label class="label mt-3" for="{{ field.id_for_label }}">
+            {{ field.label }}
+        </label>
 
-                    {{ field.as_widget }}
+        {{ field.as_widget }}
 
-                    {% for error in field.errors %}
-                        <p class="text-error text-sm">
-                            {{ error }}
-                        </p>
-                    {% endfor %}
+        {% for error in field.errors %}
+        <p class="text-error text-sm">
+            {{ error }}
+        </p>
+        {% endfor %}
 
-                {% endfor %}
-            {% endblock %}
+        {% endfor %}
+        {% endblock %}
 
-            {% block form_footer %}
-                <button type="submit" class="btn btn-neutral mt-4">
-                    {% block submit_label %}Wyślij{% endblock %}
-                </button>
-            {% endblock %}
+        {% block form_footer %}
+        <button type="submit" class="btn btn-neutral mt-4">
+            {% block submit_label %}Wyślij{% endblock %}
+        </button>
+        {% endblock %}
 
-        </fieldset>
+    </fieldset>
 
-    </form>
+</form>
 
 {% endblock %}

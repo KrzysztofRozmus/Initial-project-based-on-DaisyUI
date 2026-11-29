@@ -2,19 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css"/>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"
+            integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+            crossorigin="anonymous"></script>
 
     <title>Title</title>
 </head>
 <body class="flex h-[75vh] flex-col">
 
-    <header>{% include "includes/navbar.html" %}</header>
+<header>{% include "includes/navbar.html" %}</header>
 
-    <main class="flex flex-1 items-center justify-center">
-        {% block content %}{% endblock content %}
-    </main>
+<main class="flex flex-1 items-center justify-center">
+    {% block content %}{% endblock content %}
+</main>
 
-    {% include "includes/modal.html" %}
+{% include "includes/modal.html" %}
+
 </body>
 </html>
