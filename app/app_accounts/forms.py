@@ -1,10 +1,11 @@
 
 from django import forms
+from core.mixins import FormStyleMixin
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
 from .models import User
 
-class RegisterForm(UserCreationForm):
+class RegisterForm(FormStyleMixin, UserCreationForm):
     email = forms.EmailField(
         label="Email",
         widget=forms.EmailInput(attrs={
@@ -18,7 +19,7 @@ class RegisterForm(UserCreationForm):
         fields = ("email",)
 
 
-class LoginForm(AuthenticationForm):
+class LoginForm(FormStyleMixin, AuthenticationForm):
     username = forms.EmailField(
         label="Email",
         widget=forms.EmailInput(attrs={
