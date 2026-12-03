@@ -12,8 +12,24 @@
     </div>
 
     <div class="navbar-end gap-3">
-        <button
-                type="button"
+
+        {% if request.user.is_authenticated %}
+
+        <p>{{ request.user }}</p>
+
+        <form method="POST"
+              action="{% url 'accounts:logout' %}"
+              hx-boost="false">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-neutral">
+                Logout
+            </button>
+        </form>
+
+
+        {% else %}
+        <button type="button"
                 class="btn"
                 hx-get="{% url 'accounts:register' %}"
                 hx-target="#modal-content"
@@ -22,8 +38,7 @@
             Signup
         </button>
 
-        <button
-                type="button"
+        <button type="button"
                 class="btn"
                 hx-get="{% url 'accounts:login' %}"
                 hx-target="#modal-content"
@@ -31,5 +46,7 @@
                 onclick="document.getElementById('universal_modal').showModal()">
             Login
         </button>
+        {% endif %}
+
     </div>
 </div>

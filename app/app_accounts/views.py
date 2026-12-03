@@ -1,6 +1,7 @@
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
+from django.shortcuts import redirect
 from django.urls import reverse
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 
 from core.utils import redirect_response, render_form
 from .forms import RegisterForm, LoginForm
@@ -46,3 +47,9 @@ def login_view(request):
         form_title="Login",
         submit_label="Log in",
     )
+
+
+@require_POST
+def logout_view(request):
+    logout(request)
+    return redirect("home:home")

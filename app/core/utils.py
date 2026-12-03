@@ -10,7 +10,7 @@ def is_htmx(request):
 def render_form(request, form, *, page_template, **context):
     """It selects the appropriate template and submits the form data."""
     modal_mode = is_htmx(request)
-
+    
     form_context = {
         "form": form,
         "form_action": request.path,
