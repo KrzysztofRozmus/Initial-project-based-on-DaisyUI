@@ -12,16 +12,23 @@
     </div>
 
     <div class="navbar-end gap-3">
-        <button class="btn"
+        <button
+                type="button"
+                class="btn"
                 hx-get="{% url 'accounts:register' %}"
                 hx-target="#modal-content"
-                hx-swap="innerHTML">
+                hx-swap="innerHTML"
+                onclick="document.getElementById('universal_modal').showModal()">
             Signup
         </button>
-        <button class="btn"
+
+        <button
+                type="button"
+                class="btn"
                 hx-get="{% url 'accounts:login' %}"
                 hx-target="#modal-content"
-                hx-swap="innerHTML">
+                hx-swap="innerHTML"
+                onclick="document.getElementById('universal_modal').showModal()">
             Login
         </button>
     </div>

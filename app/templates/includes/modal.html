@@ -1,6 +1,10 @@
 <dialog id="universal_modal" class="modal">
-    <div class="modal-box">
-        <!-- HTMX will put form here -->
-        <div id="modal-content"></div>
-    </div>
+
+    <div id="modal-content" class="modal-box max-w-xl"></div>
+
+    <!-- Close modal by clicking backdrop -->
+    <form method="dialog" class="modal-backdrop">
+        <button>Close</button>
+    </form>
+
 </dialog>

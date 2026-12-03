@@ -1,14 +1,17 @@
-<form method="POST"
+<form method="POST" id="form-container"
       action="{{ form_action }}"
+      {% if modal_mode %}
       hx-post="{{ form_action }}"
-      hx-target="#modal-content"
-      hx-swap="innerHTML">
+      hx-target="#form-container"
+      hx-swap="outerHTML"
+      {% endif %}>
+
     {% csrf_token %}
 
     <fieldset class="fieldset bg-base-300 border-base-300 rounded-box w-full border p-4">
 
         <legend class="fieldset-legend text-2xl">
-            {{ form_title|default:"Formularz" }}
+            {{ form_title|default:"Form" }}
         </legend>
 
         {% if form.non_field_errors %}
@@ -25,7 +28,7 @@
             {{ field.label }}
         </label>
 
-        {{ field.as_widget }}
+        {{ field }}
 
         {% for error in field.errors %}
         <p class="text-error text-sm">
@@ -36,9 +39,22 @@
         {% endfor %}
 
         <div class="flex gap-6 mt-10">
-            <button type="submit" class="btn btn-neutral text-base flex-1">{{ submit_label|default:"Send" }}</button>
-            <button type="button" class="btn text-base flex-1" onclick="universal_modal.close()">Cancel</button>
+
+            <button type="submit"
+                    class="btn btn-neutral text-base flex-1">
+                {{ submit_label|default:"Submit" }}
+            </button>
+
+            {% if modal_mode %}
+            <button type="button"
+                    class="btn text-base flex-1"
+                    onclick="document.getElementById('universal_modal').close()">
+                Cancel
+            </button>
+            {% endif %}
+
         </div>
 
     </fieldset>
+
 </form>
